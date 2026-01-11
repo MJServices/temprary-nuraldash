@@ -54,7 +54,7 @@ export interface LandingPageContent {
   updated_at: string;
 }
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       subscribers: {
@@ -76,4 +76,4 @@ export interface Database {
       };
     };
   };
-}
+};

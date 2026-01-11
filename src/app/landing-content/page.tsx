@@ -61,8 +61,7 @@ export default function LandingContentPage() {
     try {
       if (data.id) {
         // Update existing
-        const { error } = await supabase
-          .from("landing_page_content")
+        const { error } = await (supabase.from("landing_page_content") as any)
           .update(data)
           .eq("id", data.id);
 
@@ -70,8 +69,9 @@ export default function LandingContentPage() {
         alert("✅ Content updated successfully!");
       } else {
         // Insert new (if table is empty)
-        const { data: newRow, error } = await supabase
-          .from("landing_page_content")
+        const { data: newRow, error } = await (
+          supabase.from("landing_page_content") as any
+        )
           .insert([data])
           .select()
           .single();
